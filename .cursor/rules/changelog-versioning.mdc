@@ -1,0 +1,44 @@
+---
+description: Regeln für CHANGELOG.md und Semantic Versioning (SemVer) im Projekt
+alwaysApply: true
+---
+
+# Changelog & Versionierung
+
+## Format: Keep a Changelog
+
+Datei: `CHANGELOG.md` im Projekt-Root. Format nach [keepachangelog.com](https://keepachangelog.com/de/1.1.0/).
+
+```markdown
+## [Unreleased]
+### Added
+- Neue Funktion
+
+## [0.1.0] - 2026-06-09
+### Added
+- Initiales Projektgerüst
+```
+
+Kategorien: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`.
+
+## Semantic Versioning
+
+Startversion: **0.0.0**
+
+| Änderungstyp | Versionsbump |
+|---|---|
+| Bugfix, Dokumentation, Tippfehler | Patch (0.0.x) |
+| Neues Feature, neue Komponente, neue Route | Minor (0.x.0) |
+| Breaking Change in API oder Datenmodell | Major (x.0.0) |
+
+Während der initialen Entwicklung (< 1.0.0): Minor für neue Features, Patch für Fixes.
+
+## Workflow
+
+1. Während der Entwicklung: Einträge unter `[Unreleased]` sammeln
+2. Beim Release: `[Unreleased]` in `[x.y.z] - YYYY-MM-DD` umbenennen, neue leere `[Unreleased]`-Sektion oben einfügen
+3. Git-Tag `vx.y.z` nach dem Release erstellen
+
+## Pflicht
+
+Jede Änderung an Quellcode, Konfiguration oder Dokumentation bekommt einen Eintrag. Kein Commit ohne Changelog-Eintrag.

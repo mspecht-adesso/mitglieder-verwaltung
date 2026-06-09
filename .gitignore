@@ -1,0 +1,31 @@
+# Abhängigkeiten
+node_modules/
+
+# Build-Ausgaben
+dist/
+build/
+.angular/
+
+# Umgebungsdateien
+.env
+.env.local
+.env.*.local
+
+# IDE & Editor
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test & Coverage
+coverage/
+.nyc_output/
+
+# TypeScript
+*.tsbuildinfo

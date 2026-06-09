@@ -1,0 +1,56 @@
+---
+description: Angular- und Vite-Coding-Standards für das Frontend
+globs: frontend/src/**/*.{ts,html,scss}
+alwaysApply: false
+---
+
+# Frontend-Standards (Angular + Vite)
+
+## Angular Best Practices
+
+- **Standalone Components** verwenden (kein NgModule)
+- **OnPush Change Detection** für alle Komponenten
+- **Signals** für lokalen Zustand bevorzugen; RxJS für Streams und asynchrone Daten
+- **Lazy Loading** für alle Feature-Routen
+
+```typescript
+// ✅ Standalone Component mit OnPush
+@Component({
+  selector: 'app-member-list',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './member-list.component.html',
+})
+export class MemberListComponent { }
+```
+
+## Verzeichnisstruktur
+
+```
+frontend/src/
+├── app/
+│   ├── core/          # Singleton-Services, Guards, Interceptors
+│   ├── shared/        # Wiederverwendbare Komponenten, Pipes, Direktiven
+│   └── features/      # Feature-Module (lazy loaded)
+│       └── members/
+├── assets/
+└── styles/            # Globale SCSS-Variablen, Reset, Mixins
+```
+
+## SCSS
+
+- CSS Custom Properties für Farben und Spacing (`--color-primary`, `--spacing-md`)
+- BEM-Namenskonvention für Klassen
+- Keine Inline-Styles im Template; keine `!important`
+
+## Vite-Konfiguration
+
+- `@angular/build:application` Builder verwenden
+- Source Maps in Development aktivieren
+- Strikte TypeScript-Kompilierung (`strict: true`)
+
+## Formulare
+
+- Reactive Forms (`FormBuilder`) für alle Formulare mit Validierung
+- Template-driven Forms nur für sehr einfache, einmalige Felder

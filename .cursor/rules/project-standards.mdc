@@ -1,0 +1,35 @@
+---
+description: Projektkontext, Tech-Stack und Konventionen für die Mitgliederverwaltung
+alwaysApply: true
+---
+
+# Mitgliederverwaltung – Projektstandards
+
+## Tech-Stack
+
+- **Backend**: Node.js + TypeScript (strict) + ExpressJS — Verzeichnis `backend/`
+- **Frontend**: Angular + Vite — Verzeichnis `frontend/`
+- **Tests**: Jest (Backend), Jasmine/Karma + Playwright (Frontend)
+- **Sprache**: Kommentare und Dokumentation auf Deutsch; Code-Bezeichner auf Englisch
+
+## Monorepo-Struktur
+
+```
+mitglieder-verwaltung/
+├── backend/
+├── frontend/
+├── docs/
+│   ├── user/        # Benutzerdokumentation (HTML)
+│   └── technical/   # Technische Dokumentation (HTML)
+├── CHANGELOG.md
+└── README.md
+```
+
+## Konventionen
+
+- Startversion: **0.0.0**; Releases folgen SemVer
+- Importe: absolute Pfade via `tsconfig` path aliases bevorzugen
+- Keine `any`-Typen im TypeScript; strict mode ist Pflicht
+- Dateinamen: kebab-case für Dateien, PascalCase für Klassen/Komponenten
+- Git-Branches: `feature/<name>`, `fix/<name>`, `release/<version>`
+- Kein toter Code; keine auskommentierten Code-Blöcke committen

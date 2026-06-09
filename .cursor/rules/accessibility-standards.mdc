@@ -1,0 +1,64 @@
+---
+description: WCAG 2.1 AA Barrierefreiheits-Standards für Angular-Templates
+globs: frontend/src/**/*.html
+alwaysApply: false
+---
+
+# Barrierefreiheits-Standards (WCAG 2.1 AA)
+
+## Semantisches HTML
+
+```html
+<!-- ✅ Semantische Elemente verwenden -->
+<main>, <nav>, <header>, <footer>, <section>, <article>, <aside>
+
+<!-- ❌ Kein div-Soup für strukturierte Inhalte -->
+<div class="nav">...</div>
+```
+
+## Formulare
+
+```html
+<!-- ✅ Label immer mit for/id verknüpfen -->
+<label for="member-name">Name</label>
+<input id="member-name" type="text" [attr.aria-required]="true" />
+
+<!-- ✅ Fehlermeldungen mit aria-describedby verknüpfen -->
+<input id="email" aria-describedby="email-error" />
+<span id="email-error" role="alert">Ungültige E-Mail-Adresse</span>
+```
+
+## ARIA-Attribute
+
+- `aria-label` oder `aria-labelledby` bei Icons ohne sichtbaren Text
+- `aria-live="polite"` für dynamische Statusmeldungen
+- `aria-expanded`, `aria-controls` bei Toggles/Accordions
+- `role="alert"` für Fehlermeldungen
+
+## Tastaturnavigation
+
+- Alle interaktiven Elemente per `Tab` erreichbar
+- Fokus-Reihenfolge entspricht der visuellen Reihenfolge
+- Sichtbarer Fokus-Indikator (kein `outline: none`)
+- Modal-Dialoge: Fokus fangen; beim Schließen zurück zum Auslöser
+
+## Bilder und Icons
+
+```html
+<!-- ✅ Informative Bilder -->
+<img src="..." alt="Vereinswappen des TC Musterstadt" />
+
+<!-- ✅ Dekorative Bilder -->
+<img src="..." alt="" aria-hidden="true" />
+```
+
+## Farbkontraste
+
+- Text auf Hintergrund: min. **4,5:1** (Normal), **3:1** (Großschrift ≥ 18pt)
+- UI-Komponenten und Fokus-Indikator: min. **3:1**
+
+## Sprachdeklaration
+
+```html
+<html lang="de">
+```

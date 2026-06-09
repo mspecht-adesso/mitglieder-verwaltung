@@ -1,0 +1,57 @@
+---
+description: TypeScript- und ExpressJS-Coding-Standards für das Backend
+globs: backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend-Standards (Node.js + TypeScript + ExpressJS)
+
+## TypeScript
+
+- `strict: true` in `tsconfig.json` — keine Ausnahmen
+- Keine `any`-Typen; `unknown` + Type Guard verwenden
+- Alle Funktionen explizit typisieren (Parameter + Rückgabe)
+
+## Express-Architektur
+
+```
+backend/src/
+├── routes/          # Route-Definitionen (nur Routing)
+├── controllers/     # Request-Handler (Input validieren, Service aufrufen)
+├── services/        # Business-Logik (kein Express-Kontext)
+├── middleware/      # Auth, Error-Handler, Logging
+├── models/          # TypeScript-Interfaces und Datenmodelle
+└── utils/           # Reine Hilfsfunktionen
+```
+
+## Fehlerbehandlung
+
+```typescript
+// ✅ Zentraler Error-Handler als letztes Middleware registrieren
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  logger.error(err.message, { stack: err.stack });
+  res.status(500).json({ error: 'Interner Serverfehler' });
+});
+
+// ✅ Async-Fehler immer weiterleiten
+router.get('/members', async (req, res, next) => {
+  try {
+    const members = await memberService.findAll();
+    res.json(members);
+  } catch (err) {
+    next(err);
+  }
+});
+```
+
+## API-Design
+
+- RESTful: `GET /api/members`, `POST /api/members`, `PUT /api/members/:id`, `DELETE /api/members/:id`
+- HTTP-Status korrekt verwenden: 200, 201, 400, 401, 403, 404, 422, 500
+- JSON-Responses immer mit `Content-Type: application/json`
+- Input-Validierung mit `zod` oder `class-validator` in Controllers
+
+## Logging
+
+- Logger-Instanz aus `utils/logger.ts` importieren; kein direktes `console.log` in Produktionscode
+- Strukturiertes Logging (JSON) in Produktion

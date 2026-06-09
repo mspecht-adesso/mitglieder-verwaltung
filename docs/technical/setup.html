@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Setup &amp; Deployment – Technische Dokumentation – Mitgliederverwaltung</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="page-wrapper">
+  <a href="#hauptinhalt" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <p class="doc-type">Mitgliederverwaltung &rsaquo; Technische Dokumentation</p>
+    <h1>Setup &amp; Deployment</h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Dokumentationsnavigation">
+    <ul>
+      <li><a href="index.html">Übersicht</a></li>
+      <li><a href="architektur.html">Architektur</a></li>
+      <li><a href="api-referenz.html">API-Referenz</a></li>
+      <li><a href="setup.html" aria-current="page">Setup &amp; Deployment</a></li>
+    </ul>
+  </nav>
+
+  <main id="hauptinhalt">
+    <h1>Setup &amp; Deployment</h1>
+
+    <h2>Voraussetzungen</h2>
+
+    <ul>
+      <li>Node.js &ge; 20 (<a href="https://nodejs.org" rel="noopener">nodejs.org</a>)</li>
+      <li>npm &ge; 10</li>
+      <li>Git</li>
+    </ul>
+
+    <h2>Entwicklungsumgebung einrichten</h2>
+
+    <h3>Repository klonen</h3>
+    <pre><code>git clone &lt;repository-url&gt;
+cd mitglieder-verwaltung</code></pre>
+
+    <h3>Backend starten</h3>
+    <pre><code>cd backend
+npm install
+npm run dev
+# API: http://localhost:3000</code></pre>
+
+    <h3>Frontend starten</h3>
+    <pre><code>cd frontend
+npm install
+npm run dev
+# App: http://localhost:4200</code></pre>
+
+    <h2>Tests ausführen</h2>
+
+    <pre><code># Backend Unit-Tests
+cd backend && npm test
+
+# Backend mit Coverage
+cd backend && npm run test:coverage
+
+# Frontend Unit-Tests
+cd frontend && npm test
+
+# E2E-Tests
+cd frontend && npm run e2e</code></pre>
+
+    <h2>Umgebungsvariablen</h2>
+
+    <p>Werden mit der Implementierung ergänzt. Vorlage: <code>backend/.env.example</code></p>
+
+    <h2>Deployment</h2>
+
+    <p>Deployment-Anleitung wird mit der Fertigstellung der ersten Version ergänzt.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Mitgliederverwaltung &ndash; Version 0.0.0 &ndash;
+      <a href="../user/index.html">Benutzerdokumentation</a>
+    </p>
+  </footer>
+</body>
+</html>

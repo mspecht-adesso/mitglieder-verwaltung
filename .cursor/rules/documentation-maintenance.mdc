@@ -1,0 +1,46 @@
+---
+description: Regeln für die Pflege der HTML-Projektdokumentation in docs/user/ und docs/technical/
+alwaysApply: true
+---
+
+# Dokumentationspflege
+
+## Struktur
+
+```
+docs/
+├── user/
+│   ├── index.html          # Übersicht & Navigation
+│   ├── erste-schritte.html
+│   └── ...
+└── technical/
+    ├── index.html          # Übersicht & Navigation
+    ├── architektur.html
+    ├── api-referenz.html
+    └── ...
+```
+
+## Pflicht bei jeder Änderung
+
+- Neue API-Route → Eintrag in `docs/technical/api-referenz.html`
+- Neue Angular-Komponente/Seite → Eintrag in `docs/user/` und `docs/technical/`
+- Neues Datenmodell → Beschreibung in `docs/technical/`
+- UI-Änderung mit Benutzerauswirkung → `docs/user/` aktualisieren
+
+## HTML-Dokumentationsstandards
+
+- Valides HTML5 mit `lang="de"` auf `<html>`
+- Einheitliches CSS-Stylesheet (`/docs/assets/style.css`) in jeder Seite einbinden
+- Navigation (`<nav>`) mit Verlinkung zwischen Seiten und zu `index.html`
+- Responsive: `<meta name="viewport" content="width=device-width, initial-scale=1">`
+- Barrierefreiheit: Überschriftenhierarchie (`h1` → `h2` → `h3`), `alt`-Attribute, Fokus-sichtbar
+
+## Benutzerdokumentation (`docs/user/`)
+
+Zielgruppe: Vereinsadministratoren und Mitglieder ohne technischen Hintergrund.
+Inhalt: Schritt-für-Schritt-Anleitungen, Screenshots-Platzhalter, FAQ.
+
+## Technische Dokumentation (`docs/technical/`)
+
+Zielgruppe: Entwickler.
+Inhalt: Architekturübersicht, API-Referenz, Datenmodelle, Setup-Anleitung, Deployment.

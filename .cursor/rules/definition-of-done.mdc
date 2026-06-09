@@ -1,0 +1,25 @@
+---
+description: Pflicht-Checkliste (Definition of Done), die vor jedem Abschluss eines Features oder Fixes eingehalten werden muss
+alwaysApply: true
+---
+
+# Definition of Done
+
+Jede Aufgabe gilt erst als erledigt, wenn **alle** folgenden Punkte erfüllt sind:
+
+## Pflicht-Checkliste
+
+- [ ] **Tests**: Unit-Tests geschrieben und grün; Coverage ≥ 80 %
+- [ ] **CHANGELOG.md**: Eintrag unter `[Unreleased]` hinzugefügt (oder neues Release erstellt)
+- [ ] **Benutzerdokumentation**: `docs/user/` auf die Änderung hin aktualisiert
+- [ ] **Technische Dokumentation**: `docs/technical/` auf die Änderung hin aktualisiert
+- [ ] **Barrierefreiheit**: WCAG 2.1 AA geprüft (semantisches HTML, ARIA, Fokus, Kontrast)
+- [ ] **Responsives Design**: Darstellung auf Mobile (360 px), Tablet (768 px) und Desktop (1280 px) verifiziert
+- [ ] **Linter**: Keine offenen ESLint-/TSC-Fehler oder Warnungen
+- [ ] **Code Review**: Kein toter Code, keine `any`-Typen, klare Benennung
+
+## Hinweise
+
+Schritt überspringen ist nicht erlaubt. Fehlt ein Punkt, muss er **vor** dem nächsten Feature abgearbeitet werden.
+
+Bei größeren Änderungen (neue API-Route, neue Seite, neue Komponente) immer ein neues Release nach SemVer anlegen.

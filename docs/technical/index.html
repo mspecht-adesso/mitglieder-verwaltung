@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technische Dokumentation – Mitgliederverwaltung</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="page-wrapper">
+  <a href="#hauptinhalt" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <p class="doc-type">Mitgliederverwaltung</p>
+    <h1>Technische Dokumentation</h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Dokumentationsnavigation">
+    <ul>
+      <li><a href="index.html" aria-current="page">Übersicht</a></li>
+      <li><a href="architektur.html">Architektur</a></li>
+      <li><a href="api-referenz.html">API-Referenz</a></li>
+      <li><a href="setup.html">Setup &amp; Deployment</a></li>
+    </ul>
+  </nav>
+
+  <main id="hauptinhalt">
+    <h1>Technische Dokumentation</h1>
+
+    <p>
+      Diese Dokumentation richtet sich an Entwickler, die an der Mitgliederverwaltung
+      arbeiten oder sie betreiben. Sie enthält Architekturübersichten, API-Referenzen,
+      Datenmodelle und Setup-Anleitungen.
+    </p>
+
+    <div class="callout callout--info" role="note">
+      <strong>Version:</strong> <span class="version-badge">0.0.0</span> &mdash;
+      Initiales Projektgerüst. Backend und Frontend sind noch nicht implementiert.
+    </div>
+
+    <h2>Inhaltsverzeichnis</h2>
+
+    <ul>
+      <li><a href="architektur.html">Architektur</a> – Systemübersicht, Tech-Stack, Komponentendiagramm</li>
+      <li><a href="api-referenz.html">API-Referenz</a> – Alle REST-Endpunkte mit Request/Response</li>
+      <li><a href="setup.html">Setup &amp; Deployment</a> – Entwicklungsumgebung und Produktiv-Deployment</li>
+    </ul>
+
+    <h2>Tech-Stack</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Bereich</th>
+          <th scope="col">Technologie</th>
+          <th scope="col">Version</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Backend Runtime</td>
+          <td>Node.js</td>
+          <td>&ge; 20</td>
+        </tr>
+        <tr>
+          <td>Backend Sprache</td>
+          <td>TypeScript (strict)</td>
+          <td>&ge; 5</td>
+        </tr>
+        <tr>
+          <td>Backend Framework</td>
+          <td>ExpressJS</td>
+          <td>&ge; 4</td>
+        </tr>
+        <tr>
+          <td>Frontend Framework</td>
+          <td>Angular</td>
+          <td>&ge; 17</td>
+        </tr>
+        <tr>
+          <td>Frontend Build</td>
+          <td>Vite</td>
+          <td>&ge; 5</td>
+        </tr>
+        <tr>
+          <td>Tests Backend</td>
+          <td>Jest</td>
+          <td>aktuell</td>
+        </tr>
+        <tr>
+          <td>Tests Frontend</td>
+          <td>Jasmine/Karma + Playwright</td>
+          <td>aktuell</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Qualitätsstandards</h2>
+
+    <ul>
+      <li>TypeScript <code>strict: true</code> – keine <code>any</code>-Typen</li>
+      <li>Test-Coverage &ge; 80 % (Statements, Branches, Functions, Lines)</li>
+      <li>Barrierefreiheit: WCAG 2.1 AA</li>
+      <li>Responsives Design: 360 px / 768 px / 1280 px</li>
+      <li>Semantic Versioning (SemVer) ab Version 0.0.0</li>
+    </ul>
+
+    <h2>Cursor-Infrastruktur</h2>
+
+    <p>Das Projekt enthält eine vollständige Cursor AI Infrastruktur unter <code>.cursor/</code>:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Typ</th>
+          <th scope="col">Datei / Verzeichnis</th>
+          <th scope="col">Zweck</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/project-standards.mdc</code></td>
+          <td>Projektkontext und Konventionen</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/definition-of-done.mdc</code></td>
+          <td>DoD-Checkliste</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/changelog-versioning.mdc</code></td>
+          <td>SemVer und Changelog-Format</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/documentation-maintenance.mdc</code></td>
+          <td>Dokumentationspflege</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/backend-standards.mdc</code></td>
+          <td>Express/TypeScript-Standards</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/frontend-standards.mdc</code></td>
+          <td>Angular-Standards</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/accessibility-standards.mdc</code></td>
+          <td>WCAG 2.1 AA Barrierefreiheit</td>
+        </tr>
+        <tr>
+          <td>Rule</td>
+          <td><code>.cursor/rules/testing-standards.mdc</code></td>
+          <td>Test-Konventionen</td>
+        </tr>
+        <tr>
+          <td>Hook</td>
+          <td><code>.cursor/hooks/docs-reminder.sh</code></td>
+          <td>Dokumentationserinnerung nach Dateiänderung</td>
+        </tr>
+        <tr>
+          <td>Hook</td>
+          <td><code>.cursor/hooks.json</code> (stop)</td>
+          <td>DoD-Prüfung nach Session-Ende</td>
+        </tr>
+        <tr>
+          <td>Skill</td>
+          <td><code>.cursor/skills/new-feature/</code></td>
+          <td>Workflow für neue Features</td>
+        </tr>
+        <tr>
+          <td>Skill</td>
+          <td><code>.cursor/skills/release/</code></td>
+          <td>Release-Workflow</td>
+        </tr>
+        <tr>
+          <td>Skill</td>
+          <td><code>.cursor/skills/update-docs/</code></td>
+          <td>Dokumentationsaktualisierung</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Mitgliederverwaltung &ndash; Version 0.0.0 &ndash;
+      <a href="../user/index.html">Benutzerdokumentation</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architektur – Technische Dokumentation – Mitgliederverwaltung</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="page-wrapper">
+  <a href="#hauptinhalt" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <p class="doc-type">Mitgliederverwaltung &rsaquo; Technische Dokumentation</p>
+    <h1>Architektur</h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Dokumentationsnavigation">
+    <ul>
+      <li><a href="index.html">Übersicht</a></li>
+      <li><a href="architektur.html" aria-current="page">Architektur</a></li>
+      <li><a href="api-referenz.html">API-Referenz</a></li>
+      <li><a href="setup.html">Setup &amp; Deployment</a></li>
+    </ul>
+  </nav>
+
+  <main id="hauptinhalt">
+    <h1>Systemarchitektur</h1>
+
+    <div class="callout callout--info" role="note">
+      Diese Seite beschreibt die geplante Architektur und wird mit der Implementierung konkretisiert.
+    </div>
+
+    <h2>Überblick</h2>
+
+    <p>
+      Die Mitgliederverwaltung ist eine klassische Client-Server-Architektur bestehend aus:
+    </p>
+    <ul>
+      <li><strong>Frontend</strong>: Angular Single-Page-Application (SPA), kommuniziert via REST über HTTPS mit dem Backend</li>
+      <li><strong>Backend</strong>: Node.js/ExpressJS REST-API, stellt alle Geschäftsdaten bereit</li>
+      <li><strong>Datenbank</strong>: PostgreSQL (geplant)</li>
+    </ul>
+
+    <h2>Backend-Struktur</h2>
+
+    <pre><code>backend/src/
+├── routes/          # Route-Definitionen (HTTP-Methode + Pfad)
+├── controllers/     # Request-Handler: Input validieren, Service aufrufen
+├── services/        # Business-Logik (kein Express-Kontext)
+├── middleware/      # Auth, Error-Handler, Logging, CORS
+├── models/          # TypeScript-Interfaces und Datenmodelle
+└── utils/           # Reine Hilfsfunktionen (Logger, Validator)</code></pre>
+
+    <h2>Frontend-Struktur</h2>
+
+    <pre><code>frontend/src/app/
+├── core/            # Singleton-Services, Guards, HTTP-Interceptors
+├── shared/          # Wiederverwendbare Komponenten, Pipes, Direktiven
+└── features/        # Feature-Module (Lazy Loading)
+    ├── members/     # Mitgliederverwaltung
+    ├── billing/     # Beitragsabrechnung
+    └── ...</code></pre>
+
+    <h2>Kommunikation</h2>
+
+    <p>
+      Das Frontend kommuniziert ausschließlich über die REST-API des Backends.
+      Alle API-Routen sind unter <code>/api/v1/</code> erreichbar.
+      Authentifizierung erfolgt via JWT (geplant).
+    </p>
+
+    <h2>Datenmodelle</h2>
+
+    <p>Datenmodelle werden mit der Implementierung ergänzt.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Mitgliederverwaltung &ndash; Version 0.0.0 &ndash;
+      <a href="../user/index.html">Benutzerdokumentation</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+---
+description: Test-Konventionen für Backend (Jest) und Frontend (Jasmine/Karma + Playwright)
+globs: **/*.{spec,test}.ts
+alwaysApply: false
+---
+
+# Test-Standards
+
+## Konventionen
+
+- **AAA-Pattern**: Arrange → Act → Assert, durch Leerzeilen getrennt
+- **Ein Konzept pro Test**: Ein `it()`-Block testet genau eine Sache
+- **Beschreibende Namen**: `it('should return 404 when member not found')`
+- Coverage-Ziel: **≥ 80 %** Statements, Branches, Functions, Lines
+
+## Backend (Jest)
+
+```typescript
+describe('MemberService', () => {
+  describe('findById', () => {
+    it('should return member when found', async () => {
+      // Arrange
+      const repo = { findOne: jest.fn().mockResolvedValue(mockMember) };
+      const service = new MemberService(repo as any);
+
+      // Act
+      const result = await service.findById('123');
+
+      // Assert
+      expect(result).toEqual(mockMember);
+    });
+
+    it('should throw NotFoundException when member not found', async () => {
+      // Arrange
+      const repo = { findOne: jest.fn().mockResolvedValue(null) };
+      const service = new MemberService(repo as any);
+
+      // Act & Assert
+      await expect(service.findById('999')).rejects.toThrow(NotFoundException);
+    });
+  });
+});
+```
+
+## Frontend (Jasmine/Karma)
+
+```typescript
+describe('MemberListComponent', () => {
+  it('should display member count', () => {
+    // Arrange
+    component.members.set([mockMember1, mockMember2]);
+    fixture.detectChanges();
+
+    // Act
+    const heading = fixture.nativeElement.querySelector('h2');
+
+    // Assert
+    expect(heading.textContent).toContain('2 Mitglieder');
+  });
+});
+```
+
+## E2E (Playwright)
+
+- Tests in `frontend/e2e/`
+- Page-Object-Pattern: Selektoren in Page Objects kapseln
+- Barrierefreiheits-Checks mit `axe-playwright` in kritischen Flows
+
+## Was zu testen ist
+
+| Typ | Was |
+|---|---|
+| Service (Backend) | Business-Logik, Fehlerszenarien, Edge Cases |
+| Controller (Backend) | HTTP-Status, Response-Format, Input-Validierung |
+| Komponente (Frontend) | Rendering, User-Interaktion, Output-Events |
+| Service (Frontend) | HTTP-Calls (gemockt), State-Management |
+| E2E | Kritische User Journeys (Login, Mitglied anlegen, etc.) |

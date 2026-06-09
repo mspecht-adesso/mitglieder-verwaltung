@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "command": ".cursor/hooks/docs-reminder.sh",
+        "matcher": "Write|StrReplace",
+        "timeout": 5
+      }
+    ],
+    "stop": [
+      {
+        "type": "prompt",
+        "prompt": "Prüfe die Definition of Done für diese Agent-Session. Gib eine strukturierte Zusammenfassung aus mit: 1) Wurden Tests geschrieben oder aktualisiert? 2) Wurde CHANGELOG.md aktualisiert? 3) Wurden docs/user/ und docs/technical/ aktualisiert? 4) Wurde Barrierefreiheit (WCAG 2.1 AA) berücksichtigt? 5) Wurde responsives Design geprüft? 6) Gibt es offene Linter-Fehler? Markiere jeden Punkt als ✅ erfüllt oder ⚠️ noch offen. Hier sind die Session-Informationen: $ARGUMENTS",
+        "timeout": 30
+      }
+    ]
+  }
+}

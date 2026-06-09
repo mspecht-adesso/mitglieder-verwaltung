@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API-Referenz – Technische Dokumentation – Mitgliederverwaltung</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body class="page-wrapper">
+  <a href="#hauptinhalt" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <p class="doc-type">Mitgliederverwaltung &rsaquo; Technische Dokumentation</p>
+    <h1>API-Referenz</h1>
+  </header>
+
+  <nav class="site-nav" aria-label="Dokumentationsnavigation">
+    <ul>
+      <li><a href="index.html">Übersicht</a></li>
+      <li><a href="architektur.html">Architektur</a></li>
+      <li><a href="api-referenz.html" aria-current="page">API-Referenz</a></li>
+      <li><a href="setup.html">Setup &amp; Deployment</a></li>
+    </ul>
+  </nav>
+
+  <main id="hauptinhalt">
+    <h1>API-Referenz</h1>
+
+    <div class="callout callout--info" role="note">
+      Die API wird mit der Implementierung der Backend-Endpunkte ergänzt.
+      Basis-URL: <code>http://localhost:3000/api/v1</code>
+    </div>
+
+    <h2>Allgemeines</h2>
+
+    <h3>Authentifizierung</h3>
+    <p>Geplant: JWT Bearer Token im <code>Authorization</code>-Header.</p>
+
+    <h3>Response-Format</h3>
+    <pre><code>{
+  "data": { ... },      // Bei Erfolg
+  "error": "Nachricht"  // Bei Fehler
+}</code></pre>
+
+    <h3>HTTP-Statuscodes</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Code</th>
+          <th scope="col">Bedeutung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>200</td><td>Erfolgreich</td></tr>
+        <tr><td>201</td><td>Ressource erstellt</td></tr>
+        <tr><td>400</td><td>Ungültige Anfrage (Validierungsfehler)</td></tr>
+        <tr><td>401</td><td>Nicht authentifiziert</td></tr>
+        <tr><td>403</td><td>Keine Berechtigung</td></tr>
+        <tr><td>404</td><td>Ressource nicht gefunden</td></tr>
+        <tr><td>422</td><td>Nicht verarbeitbare Entität</td></tr>
+        <tr><td>500</td><td>Interner Serverfehler</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Endpunkte</h2>
+
+    <p>Endpunkte werden mit der Implementierung ergänzt.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Mitgliederverwaltung &ndash; Version 0.0.0 &ndash;
+      <a href="../user/index.html">Benutzerdokumentation</a>
+    </p>
+  </footer>
+</body>
+</html>
